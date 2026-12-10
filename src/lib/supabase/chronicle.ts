@@ -1,4 +1,5 @@
 import { createServerSupabaseClient } from "./server";
+import { createPublicSupabaseClient } from "./public";
 import { profileData } from "@/data/profile";
 import { EducationItem, ExperienceItem } from "@/types";
 
@@ -17,7 +18,7 @@ export async function getChronicleData(): Promise<ChronicleData> {
   };
 
   try {
-    const supabase = await createServerSupabaseClient();
+    const supabase = createPublicSupabaseClient();
     if (!supabase) return defaultData;
 
     const { data, error } = await supabase.storage

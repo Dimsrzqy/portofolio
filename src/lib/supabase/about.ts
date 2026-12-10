@@ -1,6 +1,7 @@
 import fs from "fs/promises";
 import path from "path";
 import { createServerSupabaseClient } from "./server";
+import { createPublicSupabaseClient } from "./public";
 import { AboutData } from "@/types";
 
 export const defaultAboutData: AboutData = {
@@ -42,7 +43,7 @@ async function saveLocalAboutData(data: AboutData): Promise<void> {
 export async function getAboutData(): Promise<AboutData> {
   // 1. Coba ambil dari Supabase Storage
   try {
-    const supabase = await createServerSupabaseClient();
+    const supabase = createPublicSupabaseClient();
     if (supabase) {
       const { data, error } = await supabase.storage
         .from(BUCKET)

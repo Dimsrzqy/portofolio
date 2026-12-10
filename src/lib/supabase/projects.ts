@@ -1,9 +1,10 @@
 import { Project, Message } from "@/types";
 import { createServerSupabaseClient } from "./server";
+import { createPublicSupabaseClient } from "./public";
 import { initialProjects } from "./mock-data";
 
 export async function getPublishedProjects(): Promise<Project[]> {
-  const supabase = await createServerSupabaseClient();
+  const supabase = createPublicSupabaseClient();
 
   if (!supabase) {
     return initialProjects;
@@ -27,7 +28,7 @@ export async function getPublishedProjects(): Promise<Project[]> {
 }
 
 export async function getProjectBySlug(slug: string): Promise<Project | null> {
-  const supabase = await createServerSupabaseClient();
+  const supabase = createPublicSupabaseClient();
 
   if (!supabase) {
     const found = initialProjects.find((p) => p.slug === slug);
@@ -38,6 +39,7 @@ export async function getProjectBySlug(slug: string): Promise<Project | null> {
     const { data, error } = await supabase
       .from("projects")
       .select("*")
+      .eq("is_published", true)
       .eq("slug", slug)
       .single();
 

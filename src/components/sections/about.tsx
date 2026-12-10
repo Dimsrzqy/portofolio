@@ -7,6 +7,7 @@ import { translations } from "@/data/translations";
 import { useLanguage } from "@/context/language-context";
 import { MapPin, Bookmark } from "lucide-react";
 import { AboutData } from "@/types";
+import { motion } from "framer-motion";
 
 interface AboutProps {
   data?: AboutData;
@@ -62,7 +63,13 @@ export function AboutPanels({ data, headingId, preview = false }: AboutPanelsPro
 
   return (
     <div className="@container">
-      <div className="mx-auto grid max-w-2xl gap-4 @min-[44rem]:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] @min-[60rem]:max-w-none @min-[60rem]:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] @min-[60rem]:grid-rows-[auto_1fr] @min-[60rem]:gap-5">
+      <motion.div
+        initial={{ opacity: 0, y: 16 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: "-60px" }}
+        transition={{ duration: 0.5, ease: "easeOut" }}
+        className="mx-auto grid max-w-2xl gap-4 @min-[44rem]:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] @min-[60rem]:max-w-none @min-[60rem]:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] @min-[60rem]:grid-rows-[auto_1fr] @min-[60rem]:gap-5 motion-reduce:transition-none"
+      >
         <header className="comic-panel min-w-0 overflow-hidden rounded-2xl bg-white wrap-anywhere dark:bg-zinc-900 @min-[44rem]:col-span-2 @min-[60rem]:col-span-1 @min-[60rem]:col-start-2 @min-[60rem]:row-start-1">
           <div className="flex items-start gap-2 border-b-2 border-zinc-950 bg-indigo-700 px-4 py-2.5 font-mono text-xs font-bold tracking-wide text-white uppercase dark:border-zinc-700 @min-[36rem]:px-6">
             <Bookmark aria-hidden="true" className="mt-px size-3.5 shrink-0" />
@@ -117,7 +124,7 @@ export function AboutPanels({ data, headingId, preview = false }: AboutPanelsPro
             </div>
           ))}
         </div>
-      </div>
+      </motion.div>
     </div>
   );
 }

@@ -1,6 +1,7 @@
 import fs from "fs/promises";
 import path from "path";
 import { createServerSupabaseClient } from "./server";
+import { createPublicSupabaseClient } from "./public";
 import { defaultSkillsData } from "@/data/profile";
 import { SkillsData, SkillCategory } from "@/types";
 
@@ -20,7 +21,7 @@ async function getLocalSkillsData(): Promise<SkillsData> {
 
 export async function getSkillsData(): Promise<SkillsData> {
   try {
-    const supabase = await createServerSupabaseClient();
+    const supabase = createPublicSupabaseClient();
     if (!supabase) return getLocalSkillsData();
 
     const { data, error } = await supabase.storage

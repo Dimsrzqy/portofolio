@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { profileData } from "@/data/profile";
-import { createServerSupabaseClient } from "@/lib/supabase/server";
+import { createPublicSupabaseClient } from "@/lib/supabase/public";
 
 export const dynamic = "force-dynamic";
 
@@ -9,7 +9,7 @@ export async function GET() {
 
   if (supabaseUrl) {
     try {
-      const supabase = await createServerSupabaseClient();
+      const supabase = createPublicSupabaseClient();
       if (supabase) {
         // Check if cv.pdf exists in 'files' bucket
         const { data: files } = await supabase.storage.from("files").list("", {

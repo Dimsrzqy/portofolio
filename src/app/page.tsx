@@ -15,10 +15,12 @@ import { getSkillsData } from "@/lib/supabase/skills";
 export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
-  const projects = await getPublishedProjects();
-  const chronicle = await getChronicleData();
-  const about = await getAboutData();
-  const skills = await getSkillsData();
+  const [projects, chronicle, about, skills] = await Promise.all([
+    getPublishedProjects(),
+    getChronicleData(),
+    getAboutData(),
+    getSkillsData(),
+  ]);
 
   return (
     <div className="flex min-h-screen flex-col">
